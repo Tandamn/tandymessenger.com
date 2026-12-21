@@ -379,6 +379,8 @@ html[data-nagishon-motion] .shelf-nav { display: none; }
 </style>
 <script src="/vendor/nagishon/prepaint.js"></script>
 <link rel="stylesheet" href="/vendor/nagishon/site.css">
+<link rel="stylesheet" href="/vendor/cookieconsent/cookieconsent.css">
+<link rel="stylesheet" href="/vendor/cookieconsent/site.css">
 </head>
 <body>
 <canvas id="ambient" aria-hidden="true"></canvas>
@@ -562,6 +564,7 @@ html[data-nagishon-motion] .shelf-nav { display: none; }
     <a href="https://app.tandy.im/privacy.html">App privacy</a>
     <a href="https://app.tandy.im/terms.html">App terms</a>
     <a href="https://app.tandy.im/delete-account.html">Delete account</a>
+    <button type="button" data-cc="show-preferencesModal">Cookie settings</button>
   </nav>
 </footer>
 
@@ -876,5 +879,7 @@ html[data-nagishon-motion] .shelf-nav { display: none; }
 </script>
 <script src="/vendor/nagishon/nagishon.iife.js" defer data-nagishon data-locale="en" data-position="end"
   data-launcher-shape="circle" data-statement-url="/accessibility.html" data-contact-url="mailto:support@tandamn.com"></script>
+<script src="/vendor/cookieconsent/cookieconsent.umd.js" defer></script>
+<script src="/vendor/cookieconsent/site.js" defer></script>
 </body>
 </html>

@@ -1,0 +1,21 @@
+/* Our look for the cookie bar (cookieconsent.css is the unmodified package). */
+#cc-main {
+  --cc-font-family: "Rubik", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --cc-bg: #ffffff; --cc-primary-color: #1c3055; --cc-secondary-color: #3d4f72;
+  --cc-btn-primary-bg: #1c3055; --cc-btn-primary-border-color: #1c3055;
+  --cc-btn-primary-hover-bg: #2a4fa0; --cc-btn-primary-hover-border-color: #2a4fa0;
+  --cc-link-color: #2a4fa0;
+  color-scheme: light;
+}
+#cc-main a { text-decoration: underline; }
+#cc-main .cm__btn, #cc-main .pm__btn { min-height: 44px; }
+#cc-main :focus-visible { outline: 3px solid #1c3055; outline-offset: 2px; }
+
+/* The accessibility button moves above the bar, so neither covers the other. */
+html.show--consent [data-nagishon-root] { --ob: calc(var(--cookie-bar, 0px) + 20px) !important; }
+
+/* "Cookie settings" in the footer looks like the links around it. */
+button[data-cc] {
+  padding: 6px 0; border: 0; background: none; color: inherit; cursor: pointer;
+  font: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 3px;
+}
