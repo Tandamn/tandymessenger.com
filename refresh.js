@@ -7,23 +7,41 @@
   const time = response => (response.ok && Date.parse(response.headers.get('last-modified'))) || 0;
   const live = url => fetch(url, { method: 'HEAD', cache: 'no-store' }).then(time);
   const held = url => fetch(url, { cache: 'force-cache' }).then(time);
-  const own = selector => [...document.querySelectorAll(selector)].map(e => e.src || e.href).filter(u => u.startsWith(location.origin));
+  const own = urls => urls.filter(url => url.startsWith(location.origin + '/'));
+  const inPage = selector => own([...document.querySelectorAll(selector)].map(e => e.src || e.href));
+
+  // document.lastModified is local clock time, so compare clock times: one hour a year happens twice
+  const clock = t => t - new Date(t).getTimezoneOffset() * MINUTE;
+  const pageClock = Date.parse(document.lastModified + ' UTC');
+
+  // true once, right after our own reload, so a page never reloads itself twice in a row
+  function justRefreshed() {
+    if (!history.state?.refreshed) return false;
+    const { refreshed, ...state } = history.state;
+    history.replaceState(state, '');
+    return true;
+  }
 
   async function check() {
     const now = performance.now();
     if (now - last < MINUTE) return;
     last = now;
-    // never twice in a row, whatever the server answers
-    if (now < MINUTE && performance.getEntriesByType('navigation')[0]?.type === 'reload') return;
+    if (justRefreshed()) return;
 
     const page = location.origin + location.pathname;
-    const code = own('script[src], link[rel="stylesheet"]');
+    const code = inPage('script[src], link[rel="stylesheet"]');
     const old = await Promise.all([
-      live(page).then(t => t > Date.parse(document.lastModified)),
+      live(page).then(t => clock(t) > pageClock),
       ...code.map(async url => { const [mine, theirs] = await Promise.all([held(url), live(url)]); return mine > 0 && theirs > mine; }),
     ]);
     if (!old.includes(true)) return;
-    await Promise.all([page, ...code, ...own('img')].map(url => fetch(url, { cache: 'reload' })));
+
+    const loaded = own(performance.getEntriesByType('resource').map(entry => entry.name));  // also fonts and CSS images
+    const files = new Set([page, location.href.split('#')[0], ...code, ...inPage('img'), ...loaded]);
+    const answers = await Promise.all([...files].map(url => fetch(url, { cache: 'reload' })));
+    // the server is struggling: keep the working page
+    if (answers.some(({ status }) => status >= 500 || status === 429)) return;
+    history.replaceState({ ...history.state, refreshed: true }, '');
     location.reload();
   }
 
