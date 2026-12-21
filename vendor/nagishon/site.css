@@ -1,0 +1,16 @@
+/* Our fixes for nagishon's page effects (nagishon.iife.js is the unmodified package). */
+
+/* Grayscale: nagishon puts a filter on <html>, which moves every position: fixed element.
+   The same effect as a layer on top leaves them in place. */
+html[data-nagishon-grayscale] { filter: none; }
+html[data-nagishon-grayscale]::after {
+  content: ""; position: fixed; inset: 0; z-index: 2147483645; pointer-events: none;
+  -webkit-backdrop-filter: grayscale(1); backdrop-filter: grayscale(1);
+}
+
+/* Long words wrap instead of widening the page when the menu enlarges or spaces the text. */
+html:is([data-nagishon-spacing], [data-nagishon-text]:not([data-nagishon-text="1"])) body { overflow-wrap: anywhere; }
+
+/* Contrast modes paint every element's background; these shapes are drawn with it, so they need the text colour. */
+html[data-nagishon-contrast="dark"] :is(.wm, .theme, .hint, .badge) i { background: #fff !important; }
+html[data-nagishon-contrast="light"] :is(.wm, .theme, .hint, .badge) i { background: #000 !important; }

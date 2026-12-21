@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Accessibility statement · Tandy Messenger</title>
-<meta name="description" content="Accessibility statement for Tandy Messenger: designed to meet IS 5568 level AA, tested against WCAG 2.2 AA.">
+<meta name="description" content="Accessibility statement for Tandy Messenger: designed to meet IS 5568 level AA, checked against WCAG 2.1 AA.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://tandymessenger.com/accessibility.html">
 <link rel="icon" type="image/png" href="assets/iconB.png">
@@ -18,98 +18,107 @@ a { color: var(--link); text-underline-offset: 2px; }
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
 .skip { position: absolute; left: -9999px; } .skip:focus { left: 1rem; top: .5rem; background: var(--bg); color: var(--ink); padding: .5rem 1rem; z-index: 10; }
 .back { display: inline-block; margin-bottom: 1.5rem; }
-#content { scroll-margin-top: 5rem; }  /* the skip link's target, clear of the sticky tools bar */
 h1 { font-size: clamp(1.9rem, 5vw, 2.5rem); line-height: 1.15; margin: 0 0 .75rem; letter-spacing: -.02em; }
 main h2 { font-size: 1.375rem; line-height: 1.3; margin: 2rem 0 .5rem; }
 main h3 { font-size: 1.15rem; margin: 1.2rem 0 .3rem; }
 .lead { font-size: 1.25rem; }
 .meta { color: var(--ink-2); margin: 0 0 1.5rem; }
 section + section { border-top: 2px solid var(--line); margin-top: 3rem; padding-top: 2rem; }
-main footer { border-top: 2px solid var(--line); margin-top: 3rem; padding-top: 1rem; }
-main footer ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; }
-
-:root { --scale: 1; --leading: 1.6; --t-bg: #ffffff; --t-ink: #1c3055; --t-panel: #f2f5fa; --t-line: #c9d3e3; }
-html { font-size: calc(100% * var(--scale)); }
-body { line-height: var(--leading); }
-:root.contrast { --bg: #000000; --ink: #ffffff; --ink-2: #ffffff; --link: #ffff00; --accent: #ffff00; --line: #ffffff; --panel: #000000; --focus: #ffff00; color-scheme: dark;
-  --t-bg: #000000; --t-ink: #ffffff; --t-panel: #000000; --t-line: #ffffff; }
-:root.readable body, :root.readable .tools { font-family: Verdana, Tahoma, Arial, sans-serif; letter-spacing: .02em; word-spacing: .08em; }
-:root.spacing { --leading: 2; }
-:root.spacing p, :root.spacing li { margin-bottom: 1.2em; }
-:root.links a { background: var(--link, var(--accent)); color: var(--bg); padding: 0 .2em; text-decoration: underline; text-decoration-thickness: 2px; }
-/* the bar: its own colours, font and width, the same on every page */
-.tools { position: sticky; top: 0; z-index: 5; background: var(--t-panel); color: var(--t-ink); border-bottom: 2px solid var(--t-line);
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; line-height: 1.4;
-  padding: .6rem max(1rem, env(safe-area-inset-right, 0px)) .6rem max(1rem, env(safe-area-inset-left, 0px)); }
-.tools-in { max-width: 44rem; margin-inline: auto; display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; justify-content: flex-end; }
-.tools .tools-toggle { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; padding: 0 1rem 0 .75rem; border: 0; border-radius: 999px;
-  background: var(--t-ink); color: var(--t-bg); font: inherit; font-size: .95rem; font-weight: 600; cursor: pointer; }
-.tools .tools-toggle svg { fill: currentColor; flex: none; }
-.tools .tools-toggle[aria-expanded="true"] { outline: 2px solid var(--t-ink); outline-offset: 2px; }
-.tools :focus-visible { outline: 3px solid var(--t-ink); outline-offset: 3px; }
-.tools-panel { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
-.tools-panel[hidden] { display: none; }
-/* the status line is read aloud by screen readers ("Text size 115%"), not shown */
-.tools-status { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-.tools button:not(.tools-toggle) { font: inherit; font-size: .95rem; min-height: 44px; padding: .3rem .8rem; color: var(--t-ink); background: var(--t-bg); border: 2px solid var(--t-ink); border-radius: .4rem; cursor: pointer; }
-.tools button[aria-pressed="true"] { background: var(--t-ink); color: var(--t-bg); }
+footer { max-width: 70ch; margin-inline: auto; padding: 1rem max(1rem, env(safe-area-inset-right, 0px)) 6rem max(1rem, env(safe-area-inset-left, 0px)); }
+footer nav { border-top: 2px solid var(--line); padding-top: 1rem; display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; }
+footer a { padding-block: .5rem; }
+body { line-height: 1.6; }
 </style>
+<script src="/vendor/nagishon/prepaint.js"></script>
+<link rel="stylesheet" href="/vendor/nagishon/site.css">
+<link rel="stylesheet" href="/vendor/cookieconsent/cookieconsent.css">
+<link rel="stylesheet" href="/vendor/cookieconsent/site.css">
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
-<section class="tools" aria-label="Display tools">
-  <div class="tools-in">
-    <button type="button" class="tools-toggle" id="t-toggle" aria-expanded="false" aria-controls="tools-panel"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><circle cx="12" cy="4.2" r="2.2"/><path d="M4 7.6l8 1.2 8-1.2.4 2-5.6 1.2v3.4l2.4 7.6-2 .6-3.2-6.8-3.2 6.8-2-.6 2.4-7.6v-3.4L3.6 9.6z"/></svg><span>Display tools</span></button>
-    <div class="tools-panel" id="tools-panel" hidden>
-    <button type="button" id="t-smaller">A− Smaller text</button>
-    <button type="button" id="t-bigger">A+ Larger text</button>
-    <button type="button" data-toggle="contrast" aria-pressed="false">High contrast</button>
-    <button type="button" data-toggle="readable" aria-pressed="false">Readable font</button>
-    <button type="button" data-toggle="links" aria-pressed="false">Highlight links</button>
-    <button type="button" data-toggle="spacing" aria-pressed="false">Line spacing</button>
-    <button type="button" id="t-reset">Reset</button>
-    <p id="tools-status" class="tools-status" role="status" aria-live="polite"></p>
-    </div>
-  </div>
-</section>
 <main id="main">
 <a class="back" href="/">← Back to the site</a>
 
 <section lang="en" dir="ltr">
 <h1 id="content" tabindex="-1">Accessibility statement</h1>
-<p>Tandy Messenger is designed to meet Israel's Equal Rights for Persons with Disabilities (Service Accessibility Adjustments) Regulations, 2013, and Israeli standard IS 5568 at level AA. We use WCAG 2.2 level AA as our technical testing baseline.</p>
-<p>An <a href="accessible.html">accessible version of the site</a>, with the same information and display tools, is linked at the top of every page.</p>
+<p class="meta">Last updated: 2026-12-21 · <a href="#he" lang="he" hreflang="he">עברית</a></p>
+<p>We want everyone, including people with disabilities, to be able to use tandymessenger.com. We work to make it accessible under Israel's Equal Rights for Persons with Disabilities Law, 1998, and the Equal Rights for Persons with Disabilities (Service Accessibility Adjustments) Regulations, 2013.</p>
+<h2>Accessibility level</h2>
+<p>The site is designed to meet Israeli standard IS 5568 at level AA. We check it against WCAG 2.1 level AA, which is broader than the version the standard is based on.</p>
+<h2>What we did on the site</h2>
+<ul>
+<li>Everything works with a keyboard, and the focused item is clearly marked.</li>
+<li>Every page starts with a "Skip to content" link.</li>
+<li>Pages have ordered headings and marked navigation and content areas.</li>
+<li>Meaningful images have a text description; decorative ones are hidden from screen readers.</li>
+<li>The site fits phones and can be enlarged to 200%.</li>
+<li>Animation that runs by itself stops within 5 seconds, and the site respects your device's "reduce motion" setting.</li>
+</ul>
+<h2>Accessibility menu</h2>
+<p>Every page has an accessibility menu (<a href="https://www.nagishon.com/">nagishon</a>, open source). Open it with the round button at the bottom right of the screen, or with Alt+Shift+A. In it you can:</p>
+<ul>
+<li>enlarge the text up to 200%</li>
+<li>choose dark contrast, light contrast or grayscale</li>
+<li>underline links and highlight headings</li>
+<li>switch to a readable font and add text spacing</li>
+<li>stop motion</li>
+<li>use a big cursor</li>
+<li>use a reading guide (on devices with a mouse)</li>
+<li>reset everything</li>
+</ul>
+<p>Your choices are kept only in your browser and are not sent anywhere. The menu is an aid. It does not replace making the site itself accessible.</p>
 <h2>What was tested</h2>
-<p>Last tested: 2026-10-23. Scope: every page of this site. We tested keyboard operation, color contrast, reduced motion, and phone and desktop screens in light and dark mode, with axe-core and manual checks in Chrome. Testing with screen readers (VoiceOver, NVDA) is still to come.</p>
+<p>Last tested: 2026-12-21, every page of this site, at phone and desktop sizes, with axe-core and manual checks in a Chromium browser. Testing with screen readers (VoiceOver, NVDA) is still to come, so some problems may remain.</p>
 <h2>Accessibility requests</h2>
-<p>Found a problem or need help? Write to <a href="mailto:support@tandamn.com">support@tandamn.com</a></p>
+<p>Found a problem, or need something in an accessible form? Write to <a href="mailto:support@tandamn.com">support@tandamn.com</a>. It helps to include the page address, what went wrong, your device and browser, and any assistive technology you use. We will fix a reported problem as soon as we can, and no later than 60 days after we receive your message.</p>
+</section>
+
+<section id="he" lang="he" dir="rtl" tabindex="-1">
+<h2>הצהרת נגישות</h2>
+<p class="meta">עודכן לאחרונה: 21.12.2026</p>
+<p>חשוב לנו שכל אדם, ובכלל זה אנשים עם מוגבלות, יוכל להשתמש באתר <bdi>tandymessenger.com</bdi>. אנו פועלים להנגשת האתר בהתאם לחוק שוויון זכויות לאנשים עם מוגבלות, התשנ"ח-1998, ולתקנות שוויון זכויות לאנשים עם מוגבלות (התאמות נגישות לשירות), התשע"ג-2013.</p>
+<h3>רמת הנגישות</h3>
+<p>האתר מתוכנן לעמוד בתקן הישראלי ת"י 5568 ברמה AA. אנו בודקים אותו מול הנחיות WCAG 2.1 ברמה AA, הרחבות מהגרסה שעליה מבוסס התקן.</p>
+<h3>התאמות שבוצעו באתר</h3>
+<ul>
+<li>אפשר להפעיל את כל האתר במקלדת, והמיקוד מסומן בבירור.</li>
+<li>בתחילת כל דף יש קישור דילוג לתוכן.</li>
+<li>בדפים יש כותרות מסודרות ואזורי ניווט ותוכן מסומנים.</li>
+<li>לתמונות בעלות משמעות יש תיאור חלופי; תמונות קישוטיות מוסתרות מקוראי מסך.</li>
+<li>האתר מותאם לטלפונים ואפשר להגדיל אותו עד 200%.</li>
+<li>אנימציה שפועלת מעצמה נעצרת בתוך 5 שניות, והאתר מכבד את הגדרת «הפחתת תנועה» במכשיר.</li>
+</ul>
+<h3>תפריט הנגישות</h3>
+<p>בכל דפי האתר יש תפריט נגישות (<a href="https://www.nagishon.com/">nagishon</a>, קוד פתוח). פותחים אותו בכפתור העגול בפינה הימנית התחתונה של המסך או בקיצור המקלדת <bdi>Alt+Shift+A</bdi>. בתפריט אפשר:</p>
+<ul>
+<li>להגדיל את הטקסט עד 200%</li>
+<li>לבחור ניגודיות כהה, ניגודיות בהירה או גווני אפור</li>
+<li>להדגיש קישורים וכותרות</li>
+<li>לעבור לגופן קריא ולהגדיל את ריווח הטקסט</li>
+<li>לעצור תנועה</li>
+<li>להפעיל סמן גדול</li>
+<li>להפעיל סרגל קריאה (במכשירים עם עכבר)</li>
+<li>לאפס את כל ההתאמות</li>
+</ul>
+<p>הבחירות נשמרות בדפדפן שלכם בלבד ואינן נשלחות לשום מקום. התפריט הוא כלי עזר ואינו תחליף להנגשת האתר עצמו.</p>
+<h3>מה נבדק</h3>
+<p>בדיקה אחרונה: 21.12.2026, כל דפי האתר, בגודל טלפון ובגודל מחשב, בכלי axe-core ובבדיקה ידנית בדפדפן מבוסס Chromium. בדיקה עם קוראי מסך (VoiceOver, NVDA) טרם נעשתה, ולכן ייתכן שנותרו ליקויים.</p>
+<h3>פנייה בנושא נגישות</h3>
+<p>נתקלתם בבעיה, או שאתם צריכים תוכן בצורה נגישה? כתבו לנו: <a href="mailto:support@tandamn.com">support@tandamn.com</a>. כדאי לציין את כתובת הדף, מה לא עבד, סוג המכשיר והדפדפן, ואם השתמשתם בטכנולוגיה מסייעת. נתקן ליקוי שדווח בהקדם, ולא יאוחר מ-60 יום מקבלת הפנייה.</p>
 </section>
 
 </main>
-<script>
-(() => {
-  // display tools: classes on <html>, nothing stored, no outside code
-  const root = document.documentElement, status = document.getElementById('tools-status');
-  const toggle = document.getElementById('t-toggle'), panel = document.getElementById('tools-panel');
-  const open = on => { panel.hidden = !on; toggle.setAttribute('aria-expanded', String(on)); };
-  toggle.onclick = () => open(panel.hidden);
-  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !panel.hidden) { open(false); toggle.focus(); } });
-  const say = t => { status.textContent = t; };
-  let scale = 1;
-  const setScale = v => { scale = Math.min(2, Math.max(.9, Math.round(v * 100) / 100)); root.style.setProperty('--scale', scale); say('Text size ' + Math.round(scale * 100) + '%'); };
-  document.getElementById('t-bigger').onclick = () => setScale(scale + .15);
-  document.getElementById('t-smaller').onclick = () => setScale(scale - .15);
-  document.querySelectorAll('[data-toggle]').forEach(b => b.addEventListener('click', () => {
-    const on = root.classList.toggle(b.dataset.toggle);
-    b.setAttribute('aria-pressed', String(on));
-    say(b.textContent + (on ? ' on' : ' off'));
-  }));
-  document.getElementById('t-reset').onclick = () => {
-    root.className = ''; setScale(1);
-    document.querySelectorAll('[data-toggle]').forEach(b => b.setAttribute('aria-pressed', 'false'));
-    say('Display reset');
-  };
-})();
-</script>
+<footer>
+  <nav aria-label="Site">
+    <a href="/">Home</a>
+    <a href="/accessibility.html">Accessibility</a>
+    <a href="/privacy.html">Privacy</a>
+    <button type="button" data-cc="show-preferencesModal">Cookie settings</button>
+  </nav>
+</footer>
+<script src="/vendor/nagishon/nagishon.iife.js" defer data-nagishon data-locale="en" data-position="end"
+  data-launcher-shape="circle" data-statement-url="/accessibility.html" data-contact-url="mailto:support@tandamn.com"></script>
+<script src="/vendor/cookieconsent/cookieconsent.umd.js" defer></script>
+<script src="/vendor/cookieconsent/site.js" defer></script>
 </body>
 </html>
