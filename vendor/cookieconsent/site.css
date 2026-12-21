@@ -10,6 +10,7 @@
 #cc-main a { text-decoration: underline; }
 #cc-main .cm__btn, #cc-main .pm__btn { min-height: 44px; }
 #cc-main :focus-visible { outline: 3px solid #1c3055; outline-offset: 2px; }
+#cc-main [tabindex="-1"]:focus-visible { outline: none; }  /* the box itself takes focus, only its buttons show it */
 
 /* The accessibility button moves above the bar, so neither covers the other. */
 html.show--consent [data-nagishon-root] { --ob: calc(var(--cookie-bar, 0px) + 20px) !important; }
