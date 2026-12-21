@@ -29,7 +29,7 @@
 <meta name="apple-mobile-web-app-title" content="Tandy">
 <link rel="icon" type="image/png" href="assets/iconB.png">
 <link rel="apple-touch-icon" href="assets/iconB.png">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "MobileApplication", "@id": "https://tandymessenger.com/#app", "name": "Tandy Messenger", "alternateName": ["Tandy", "Tandy Messenger app"], "url": "https://tandymessenger.com/", "image": "https://tandymessenger.com/assets/og.jpg", "description": "Tandy Messenger is an AI group chat app. Tandy, the llama in your chat, makes checklists, plans, polls, quizzes and games for your friends. Available now on iPhone and Android.", "applicationCategory": "SocialNetworkingApplication", "operatingSystem": "iOS, Android", "publisher": {"@id": "https://www.tandamn.com/#org"}, "creator": {"@id": "https://www.tandamn.com/#org"}}, {"@type": "Organization", "@id": "https://www.tandamn.com/#org", "name": "Tandamn!", "url": "https://www.tandamn.com/", "logo": "https://www.tandamn.com/assets/icon.png"}, {"@type": "WebSite", "@id": "https://tandymessenger.com/#site", "url": "https://tandymessenger.com/", "name": "Tandy Messenger", "publisher": {"@id": "https://www.tandamn.com/#org"}, "inLanguage": "en"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is Tandy Messenger?", "acceptedAnswer": {"@type": "Answer", "text": "Tandy Messenger is a group chat app with Tandy, an AI llama who makes checklists, plans, polls, quizzes, games and other little apps for your group, right inside the chat."}}, {"@type": "Question", "name": "Can I use Tandy Messenger now?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Download it from the App Store or Google Play."}}, {"@type": "Question", "name": "Is Tandy Messenger on iPhone and Android?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Tandy Messenger is on both iPhone and Android."}}, {"@type": "Question", "name": "Who sees what I ask Tandy?", "acceptedAnswer": {"@type": "Answer", "text": "Not your group. Your request and what Tandy makes appear in the group only when you choose to share them. Tandy answers using Claude, Anthropic's AI service, and only after you agree to it; the app's privacy notice at app.tandamn.com/privacy.html explains what is sent."}}, {"@type": "Question", "name": "Who makes Tandy Messenger?", "acceptedAnswer": {"@type": "Answer", "text": "Tandy Messenger is made by Tandamn!, a small company that makes things worth a damn."}}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "MobileApplication", "@id": "https://tandymessenger.com/#app", "name": "Tandy Messenger", "alternateName": ["Tandy", "Tandy Messenger app"], "url": "https://tandymessenger.com/", "image": "https://tandymessenger.com/assets/og.jpg", "description": "Tandy Messenger is an AI group chat app. Tandy, the llama in your chat, makes checklists, plans, polls, quizzes and games for your friends. Available now on iPhone and Android.", "applicationCategory": "SocialNetworkingApplication", "operatingSystem": "iOS, Android", "publisher": {"@id": "https://www.tandamn.com/#org"}, "creator": {"@id": "https://www.tandamn.com/#org"}}, {"@type": "Organization", "@id": "https://www.tandamn.com/#org", "name": "Tandamn!", "url": "https://www.tandamn.com/", "logo": "https://www.tandamn.com/assets/icon.png"}, {"@type": "WebSite", "@id": "https://tandymessenger.com/#site", "url": "https://tandymessenger.com/", "name": "Tandy Messenger", "publisher": {"@id": "https://www.tandamn.com/#org"}, "inLanguage": "en"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is Tandy Messenger?", "acceptedAnswer": {"@type": "Answer", "text": "Tandy Messenger is a group chat app with Tandy, an AI llama who makes checklists, plans, polls, quizzes, games and other little apps for your group, right inside the chat."}}, {"@type": "Question", "name": "Can I use Tandy Messenger now?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Download it from the App Store or Google Play."}}, {"@type": "Question", "name": "Is Tandy Messenger on iPhone and Android?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Tandy Messenger is on both iPhone and Android."}}, {"@type": "Question", "name": "Who sees what I ask Tandy?", "acceptedAnswer": {"@type": "Answer", "text": "Not your group. Your request and what Tandy makes appear in the group only when you choose to share them. Tandy answers using Claude, Anthropic's AI service, and only after you agree to it; the app's privacy notice at app.tandy.im/privacy.html explains what is sent."}}, {"@type": "Question", "name": "Who makes Tandy Messenger?", "acceptedAnswer": {"@type": "Answer", "text": "Tandy Messenger is made by Tandamn!, a small company that makes things worth a damn."}}]}]}</script>
 <link rel="preload" href="fonts/rubik.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="assets/tandy-wordmark-light.webp" media="(prefers-color-scheme: light)" fetchpriority="high">
 <link rel="preload" as="image" href="assets/tandy-wordmark-dark.webp" media="(prefers-color-scheme: dark)" fetchpriority="high">
@@ -60,20 +60,10 @@
   --shadow: rgba(28, 48, 85, .28);
   --font-display: "Rubik", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
   --font-pixel: "Silkscreen", ui-monospace, "Courier New", monospace;
-  --a11y-bg: var(--ink); --a11y-ink: var(--bg);
   --pink-text: #c2415a;   /* pink for text on the pale sky: 4.7:1 */
   --c-maya: #a8394a; --c-ben: #2558a8; --c-noa: #5f3fb8;   /* friends' names, AA on the bubbles */
 }
-/* accessibility: skip link, the link to the accessible version; ambient motion rests after 5 s */
-.a11y-link {
-  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px 0 12px; border-radius: 999px;
-  background: var(--a11y-bg); color: var(--a11y-ink); text-decoration: none;
-  font: 600 15px/1 var(--font-display); box-shadow: 0 4px 14px rgba(20, 18, 42, .22);
-}
-.a11y-link svg { fill: currentColor; flex: none; }
-.a11y-link:hover { text-decoration: underline; text-underline-offset: 3px; }
-/* phones: a round button with the icon alone; the words stay for screen readers */
-@media (max-width: 600px) { .a11y-link { width: 44px; padding: 0; justify-content: center; } .a11y-link span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } }
+/* accessibility: skip link; ambient motion rests after 5 s */
 .skip { position: absolute; left: -9999px; top: calc(env(safe-area-inset-top, 0px) + 8px); z-index: 100; padding: 10px 14px; background: #fdd66c; color: #1c3055; font-weight: 800; border: 3px solid #1c3055; }
 .skip:focus { left: max(16px, env(safe-area-inset-left, 0px)); }
 #content { scroll-margin-top: 40vh; }  /* the skip link's target stays in full view */
@@ -262,7 +252,7 @@ a.store:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--ink
   transform: translateY(102%);
 }
 .private .banner { align-self: center; font-family: var(--font-pixel); font-size: .62em; padding: .5em .9em; border-radius: 99px; background: var(--screen); color: var(--private-ink); }
-.private .msg.out { background: var(--lav); color: #fff; }
+.private .msg.out { background: #7650c4; color: #fff; }  /* white on it: 5.7:1 */
 .private .tandy { display: flex; gap: .5em; align-items: flex-end; }
 .private .tandy img { width: 2.2em; height: 2.2em; border-radius: 50%; background: var(--bg-2); object-fit: contain; padding: .15em; image-rendering: pixelated; }
 .private .tandy .msg { background: var(--screen); color: var(--ink); }
@@ -371,6 +361,8 @@ footer { position: relative; z-index: 10; text-align: center; padding-block: 8px
   .step p { font-size: 15px; }
   .story .phone { --w: min(260px, calc((100svh - 230px) / 2.13)); justify-self: center; }
 }
+/* phones: the last links stay clear of the accessibility button */
+@media (max-width: 600px) { footer { padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px)); } }
 @media (prefers-reduced-motion: reduce) {
   .step { opacity: 1; position: static; }
   .steps .step { grid-area: auto; }
@@ -378,7 +370,15 @@ footer { position: relative; z-index: 10; text-align: center; padding-block: 8px
   .track { flex-wrap: wrap; width: auto; max-width: 1240px; margin-inline: auto; }
   .shelf-nav { display: none; }
 }
+/* the same, for "stop motion" in the accessibility menu */
+html[data-nagishon-motion] .step { opacity: 1; position: static; }
+html[data-nagishon-motion] .steps .step { grid-area: auto; }
+html[data-nagishon-motion] .shelf { height: auto; padding-block: 80px; }
+html[data-nagishon-motion] .track { flex-wrap: wrap; width: auto; max-width: 1240px; margin-inline: auto; }
+html[data-nagishon-motion] .shelf-nav { display: none; }
 </style>
+<script src="/vendor/nagishon/prepaint.js"></script>
+<link rel="stylesheet" href="/vendor/nagishon/site.css">
 </head>
 <body>
 <canvas id="ambient" aria-hidden="true"></canvas>
@@ -394,7 +394,6 @@ footer { position: relative; z-index: 10; text-align: center; padding-block: 8px
   </a>
   <div class="top-actions">
     <button class="theme" id="theme" type="button" aria-label="Switch between light and dark"><i class="moon for-light"></i><i class="sun for-dark"></i></button>
-    <a class="a11y-link" href="accessible.html"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><circle cx="12" cy="4.2" r="2.2"/><path d="M4 7.6l8 1.2 8-1.2.4 2-5.6 1.2v3.4l2.4 7.6-2 .6-3.2-6.8-3.2 6.8-2-.6 2.4-7.6v-3.4L3.6 9.6z"/></svg><span>Accessible Version</span></a>
   </div>
 </header>
 
@@ -551,7 +550,7 @@ footer { position: relative; z-index: 10; text-align: center; padding-block: 8px
       <details class="qa"><summary>What is Tandy Messenger?</summary><p>Tandy Messenger is a group chat app with Tandy, an AI llama who makes checklists, plans, polls, quizzes, games and other little apps for your group, right inside the chat.</p></details>
       <details class="qa"><summary>Can I use Tandy Messenger now?</summary><p>Yes. Download it from the App Store or Google Play.</p></details>
       <details class="qa"><summary>Is Tandy Messenger on iPhone and Android?</summary><p>Yes. Tandy Messenger is on both iPhone and Android.</p></details>
-      <details class="qa"><summary>Who sees what I ask Tandy?</summary><p>Not your group. Your request and what Tandy makes appear in the group only when you choose to share them. Tandy answers using Claude, Anthropic's AI service, and only after you agree to it; the <a href="https://app.tandamn.com/privacy.html">app's privacy notice</a> explains what is sent.</p></details>
+      <details class="qa"><summary>Who sees what I ask Tandy?</summary><p>Not your group. Your request and what Tandy makes appear in the group only when you choose to share them. Tandy answers using Claude, Anthropic's AI service, and only after you agree to it; the <a href="https://app.tandy.im/privacy.html">app's privacy notice</a> explains what is sent.</p></details>
       <details class="qa"><summary>Who makes Tandy Messenger?</summary><p>Tandy Messenger is made by Tandamn!, a small company that makes things worth a damn.</p></details>
     </div>
   </section>
@@ -560,8 +559,9 @@ footer { position: relative; z-index: 10; text-align: center; padding-block: 8px
   <nav class="foot-links" aria-label="Site">
     <a href="accessibility.html">Accessibility</a>
     <a href="privacy.html">Site privacy</a>
-    <a href="https://app.tandamn.com/privacy.html">App privacy</a>
-    <a href="https://app.tandamn.com/delete-account.html">Delete account</a>
+    <a href="https://app.tandy.im/privacy.html">App privacy</a>
+    <a href="https://app.tandy.im/terms.html">App terms</a>
+    <a href="https://app.tandy.im/delete-account.html">Delete account</a>
   </nav>
 </footer>
 
@@ -571,20 +571,24 @@ footer { position: relative; z-index: 10; text-align: center; padding-block: 8px
 <script src="vendor/ScrollToPlugin.min.js"></script>
 <script>
 (() => {
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const finePointer = matchMedia('(pointer: fine)').matches;
   const darkMQ = matchMedia('(prefers-color-scheme: dark)');
   const root = document.documentElement;
+  // motion is off when the device asks for it, or with "stop motion" in the accessibility menu
+  const deviceReduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let reduce = deviceReduce || root.hasAttribute('data-nagishon-motion');
 
   // ---------- motion rests (WCAG 2.2.2, IS 5568) ----------
   // Nothing moves by itself for more than 5 seconds: ambient animation (stars, clouds, floating art) runs while
   // the visitor scrolls, moves or taps, and rests 5 seconds after the last of those. Scroll-driven animation
-  // follows the visitor, so it needs no pause. With "reduce motion" on, nothing animates at all.
+  // follows the visitor, so it needs no pause. With motion off, nothing animates at all.
   const ambient = [], loop = t => (ambient.push(t), t);
   let still = false, stillAt = 0, restTimer = 0;
   const rest = () => { still = true; root.classList.add('still'); ambient.forEach(t => t.pause()); };
   const wake = () => {
-    clearTimeout(restTimer); restTimer = setTimeout(rest, 5000);
+    clearTimeout(restTimer);
+    if (reduce) { if (!still) rest(); return; }
+    restTimer = setTimeout(rest, 5000);
     if (!still) return;
     still = false; root.classList.remove('still'); ambient.forEach(t => t.resume());
   };
@@ -739,6 +743,12 @@ footer { position: relative; z-index: 10; text-align: center; padding-block: 8px
   // ---------- scroll ----------
   gsap.registerPlugin(ScrollTrigger);
   const mm = gsap.matchMedia();
+  // "stop motion" in the accessibility menu works at once: rebuild the scroll scenes with or without motion
+  addEventListener('nagishon:change', e => {
+    const next = deviceReduce || e.detail.stopMotion;
+    if (next === reduce) return;
+    reduce = next; wake(); gsap.matchMediaRefresh();
+  });
 
   // resting state for reduced motion: the shared vote with its results
   const fillVotes = () => document.querySelectorAll('#sharedCard .opt').forEach(o => o.style.setProperty('--v', o.dataset.v + '%'));
@@ -753,7 +763,7 @@ footer { position: relative; z-index: 10; text-align: center; padding-block: 8px
   // One setup per screen size and motion preference. Crossing 860 px (resizing the window, turning a tablet)
   // reverts everything the old setup made, pins and scroll stepping included, and runs the right one.
   mm.add({ phone: '(max-width: 860px)', desktop: '(min-width: 861px)', reduce: '(prefers-reduced-motion: reduce)' }, ctx => {
-    const { desktop, reduce } = ctx.conditions;
+    const { desktop } = ctx.conditions;
     if (reduce) { if (desktop) { fillVotes(); gsap.set('#private', { display: 'none' }); } return; }
     const narrow = false;
     if (!desktop) {
@@ -864,5 +874,7 @@ footer { position: relative; z-index: 10; text-align: center; padding-block: 8px
   });
 })();
 </script>
+<script src="/vendor/nagishon/nagishon.iife.js" defer data-nagishon data-locale="en" data-position="end"
+  data-launcher-shape="circle" data-statement-url="/accessibility.html" data-contact-url="mailto:support@tandamn.com"></script>
 </body>
 </html>
