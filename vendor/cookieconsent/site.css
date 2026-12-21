@@ -14,6 +14,12 @@
 /* The accessibility button moves above the bar, so neither covers the other. */
 html.show--consent [data-nagishon-root] { --ob: calc(var(--cookie-bar, 0px) + 20px) !important; }
 
+/* The bar steps aside while the accessibility menu is open: on phones they share the bottom of the screen. */
+html.show--consent:has(nagishon-widget[data-open]) #cc-main .cm { visibility: hidden !important; }
+
+/* With very large text the bar scrolls instead of growing past the top of the screen. */
+#cc-main .cm { max-height: 100vh; max-height: 100svh; overflow-y: auto; }
+
 /* "Cookie settings" in the footer looks like the links around it. */
 button[data-cc] {
   padding: 6px 0; border: 0; background: none; color: inherit; cursor: pointer;

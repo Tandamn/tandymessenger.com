@@ -371,7 +371,7 @@ footer { position: relative; z-index: 10; text-align: center; padding-block: 8px
   .shelf-nav { display: none; }
 }
 /* the same, for "stop motion" in the accessibility menu */
-html[data-nagishon-motion] .step { opacity: 1; position: static; }
+html[data-nagishon-motion] .step { opacity: 1 !important; position: static; }  /* over what the scroll scene left inline */
 html[data-nagishon-motion] .steps .step { grid-area: auto; }
 html[data-nagishon-motion] .shelf { height: auto; padding-block: 80px; }
 html[data-nagishon-motion] .track { flex-wrap: wrap; width: auto; max-width: 1240px; margin-inline: auto; }

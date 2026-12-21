@@ -8,8 +8,7 @@
     const bar = document.querySelector('#cc-main .cm');
     root.style.setProperty('--cookie-bar', (bar ? bar.offsetHeight : 0) + 'px');
   };
-  addEventListener('resize', place);
-  addEventListener('nagishon:change', () => setTimeout(place, 100));
+  const watch = new ResizeObserver(place);
 
   CookieConsent.run({
     revision: 1,
@@ -18,7 +17,7 @@
       consentModal: { layout: 'bar inline', position: 'bottom' },
       preferencesModal: { layout: 'box' },
     },
-    onModalShow: ({ modalName }) => { if (modalName === 'consentModal') place(); },
+    onModalShow: ({ modalName }) => { if (modalName === 'consentModal') watch.observe(document.querySelector('#cc-main .cm')); },
     categories: { necessary: { enabled: true, readOnly: true } },
     language: {
       default: 'en',
